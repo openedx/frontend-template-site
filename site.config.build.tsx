@@ -4,6 +4,7 @@ import { adminConsoleApp } from '@openedx/frontend-app-admin-console';
 import { authnApp } from '@openedx/frontend-app-authn';
 import { catalogApp } from '@openedx/frontend-app-catalog';
 import { communicationsApp } from '@openedx/frontend-app-communications';
+import { discussionsApp } from '@openedx/frontend-app-discussions';
 import { gradebookApp } from '@openedx/frontend-app-gradebook';
 import { instructorDashboardApp } from '@openedx/frontend-app-instructor-dashboard';
 import { learnerDashboardApp } from '@openedx/frontend-app-learner-dashboard';
@@ -34,6 +35,7 @@ const siteConfig: SiteConfig = {
     authnApp,
     catalogApp,
     communicationsApp,
+    discussionsApp,
     gradebookApp,
     learnerDashboardApp,
     learningApp,
@@ -42,10 +44,6 @@ const siteConfig: SiteConfig = {
     profileApp,
   ],
   externalRoutes: [
-    {
-      role: 'org.openedx.frontend.role.discussions',
-      url: 'http://apps.local.openedx.io/discussions'
-    },
     {
       role: 'org.openedx.frontend.role.logout',
       url: 'http://local.openedx.io/logout'
