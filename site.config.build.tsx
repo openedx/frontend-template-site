@@ -3,6 +3,7 @@ import { accountApp } from '@openedx/frontend-app-account';
 import { adminConsoleApp } from '@openedx/frontend-app-admin-console';
 import { authnApp } from '@openedx/frontend-app-authn';
 import { catalogApp } from '@openedx/frontend-app-catalog';
+import { communicationsApp } from '@openedx/frontend-app-communications';
 import { gradebookApp } from '@openedx/frontend-app-gradebook';
 import { instructorDashboardApp } from '@openedx/frontend-app-instructor-dashboard';
 import { learnerDashboardApp } from '@openedx/frontend-app-learner-dashboard';
@@ -32,6 +33,7 @@ const siteConfig: SiteConfig = {
     adminConsoleApp,
     authnApp,
     catalogApp,
+    communicationsApp,
     gradebookApp,
     learnerDashboardApp,
     learningApp,
