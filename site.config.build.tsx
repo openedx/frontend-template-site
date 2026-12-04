@@ -10,6 +10,7 @@ import { instructorDashboardApp } from '@openedx/frontend-app-instructor-dashboa
 import { learnerDashboardApp } from '@openedx/frontend-app-learner-dashboard';
 import { learningApp } from '@openedx/frontend-app-learning';
 import { notificationsApp } from '@openedx/frontend-app-notifications';
+import { oraGradingApp } from '@openedx/frontend-app-ora-grading';
 import { profileApp } from '@openedx/frontend-app-profile';
 
 import '@openedx/frontend-base/shell/style';
@@ -41,6 +42,7 @@ const siteConfig: SiteConfig = {
     learningApp,
     instructorDashboardApp,
     notificationsApp,
+    oraGradingApp,
     profileApp,
   ],
   externalRoutes: [

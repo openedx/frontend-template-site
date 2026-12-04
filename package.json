@@ -47,6 +47,7 @@
       "@openedx/frontend-app-learning",
       "@openedx/frontend-app-instructor-dashboard",
       "@openedx/frontend-app-notifications",
+      "@openedx/frontend-app-ora-grading",
       "@openedx/frontend-app-profile",
       "@openedx/frontend-base"
     ]
@@ -64,6 +65,7 @@
     "@openedx/frontend-app-learner-dashboard": "^2.0.0-alpha || 0.0.0-dev",
     "@openedx/frontend-app-learning": "^1.0.0-alpha || 0.0.0-dev",
     "@openedx/frontend-app-notifications": "^4.0.0-alpha || 0.0.0-dev",
+    "@openedx/frontend-app-ora-grading": "^1.0.0-alpha || 0.0.0-dev",
     "@openedx/frontend-app-profile": "^2.0.0-alpha || 0.0.0-dev",
     "@openedx/frontend-base": "^2.0.0-alpha || 0.0.0-dev"
   },
