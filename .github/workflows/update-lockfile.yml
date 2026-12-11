@@ -1,0 +1,61 @@
+name: Update lockfile
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  update:
+    # Don't run in repositories created from this template.
+    if: github.repository == 'openedx/frontend-template-site'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        branch: [main, release/verawood]
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        ref: ${{ matrix.branch }}
+
+    - name: Setup Nodejs
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version-file: '.nvmrc'
+
+    - name: Install Dependencies
+      run: npm ci
+
+    - name: Update @openedx/ dependencies
+      run: |
+        # Match by name, or by target for aliases such as "@edx/brand".
+        packages=$(jq -r '
+          (.dependencies + .devDependencies) | to_entries[]
+          | select((.key | startswith("@openedx/")) or (.value | startswith("npm:@openedx/")))
+          | .key
+        ' package.json)
+        npm update $packages
+
+    - name: Open pull request
+      id: cpr
+      uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+      with:
+        token: ${{ secrets.REQUIREMENTS_BOT_GITHUB_TOKEN }}
+        add-paths: package-lock.json
+        base: ${{ matrix.branch }}
+        branch: auto/update-lockfile-${{ matrix.branch }}
+        title: "chore: update @openedx/ entries in package-lock.json (${{ matrix.branch }})"
+        commit-message: "chore: update @openedx/ entries in package-lock.json"
+        body: |
+          Automated update of `@openedx/`-scoped entries in `package-lock.json`, regenerated via `npm update`.
+
+    # Branch protection requires CI to pass before the merge goes through.
+    - name: Enable auto-merge
+      if: steps.cpr.outputs.pull-request-number
+      run: gh pr merge --auto --squash "$PR_NUMBER"
+      env:
+        GH_TOKEN: ${{ secrets.REQUIREMENTS_BOT_GITHUB_TOKEN }}
+        PR_NUMBER: ${{ steps.cpr.outputs.pull-request-number }}
