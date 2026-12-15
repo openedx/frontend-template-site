@@ -119,6 +119,10 @@ to do this on its own.  `Turborepo`_ handles this automatically via
 ``dependsOn: ["^build"]`` in ``turbo.json``, building the dependency graph and
 running tasks in the correct topological order.
 
+Each package's ``watch:build`` also depends on that package's own ``build``.
+Every mounted package is therefore built when ``dev:packages`` starts, before
+its watcher does, whether or not the site lists it as a dependency.
+
 It also enables watch mode without race conditions: the ``clean`` target is
 decoupled from ``build`` so that watch rebuilds overwrite in place without
 wiping ``dist/``.
