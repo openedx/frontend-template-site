@@ -2,6 +2,7 @@ import { EnvironmentTypes, SiteConfig, footerApp, headerApp, shellApp } from '@o
 import { accountApp } from '@openedx/frontend-app-account';
 import { adminConsoleApp } from '@openedx/frontend-app-admin-console';
 import { authnApp } from '@openedx/frontend-app-authn';
+import { authoringApp } from '@openedx/frontend-app-authoring';
 import { catalogApp } from '@openedx/frontend-app-catalog';
 import { communicationsApp } from '@openedx/frontend-app-communications';
 import { discussionsApp } from '@openedx/frontend-app-discussions';
@@ -37,6 +38,7 @@ const siteConfig: SiteConfig = {
     accountApp,
     adminConsoleApp,
     authnApp,
+    authoringApp,
     catalogApp,
     communicationsApp,
     discussionsApp,
